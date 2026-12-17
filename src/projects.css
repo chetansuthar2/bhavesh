@@ -1,0 +1,1003 @@
+/* =========================================================================
+   PROJECTS SECTION (3D COVERFLOW WITH GEMSTONE CRYSTAL CARDS)
+   ========================================================================= */
+
+.projects-showcase-section {
+  position: relative;
+  width: 100%;
+  min-height: 940px;
+  background-color: #0f071a;
+  background-image: 
+    radial-gradient(ellipse at 50% 15%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #130922 0%, #0c0514 100%);
+  overflow: hidden;
+  padding: 100px 0 110px;
+  border-top: 1px solid rgba(240, 195, 239, 0.12);
+  border-bottom: 1px solid rgba(240, 195, 239, 0.12);
+}
+
+/* Mystic Eerie Background Atmosphere Orbs & Mist */
+.mystic-ambient-mist {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.mystic-pulse-orb {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.25;
+  animation: orbDrift 10s ease-in-out infinite alternate;
+}
+
+.orb-left {
+  top: 15%;
+  left: -120px;
+  background: #a855f7;
+}
+
+.orb-right {
+  bottom: 10%;
+  right: -120px;
+  background: #ec4899;
+  animation-delay: -5s;
+}
+
+@keyframes orbDrift {
+  0% { transform: translateY(0) scale(1); opacity: 0.2; }
+  100% { transform: translateY(-40px) scale(1.15); opacity: 0.35; }
+}
+
+/* Mystic Embers & Sparks Layer */
+.mystic-embers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ember {
+  position: absolute;
+  color: #f472b6;
+  text-shadow: 0 0 12px #ec4899;
+  font-size: 16px;
+  opacity: 0.35;
+  animation: emberFloat 9s ease-in-out infinite alternate;
+}
+.e1 { top: 20%; left: 10%; animation-delay: 0s; font-size: 20px; }
+.e2 { top: 40%; right: 8%; animation-delay: -3s; color: #c084fc; font-size: 14px; }
+.e3 { bottom: 25%; left: 15%; animation-delay: -5s; color: #fb7185; font-size: 18px; }
+.e4 { top: 65%; right: 14%; animation-delay: -2s; font-size: 15px; }
+.e5 { bottom: 15%; left: 45%; animation-delay: -6s; color: #f43f5e; font-size: 22px; }
+
+@keyframes emberFloat {
+  0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0.2; }
+  50% { opacity: 0.6; transform: translateY(-25px) rotate(45deg) scale(1.15); }
+  100% { transform: translateY(-50px) rotate(90deg) scale(0.85); opacity: 0.2; }
+}
+
+/* Master Container */
+.projects-inner-container {
+  position: relative;
+  z-index: 2;
+  width: min(1380px, calc(100% - 60px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================================================================
+   SECTION HEADER (MATCHING SAMPLE IMAGE)
+   ========================================================================= */
+
+.projects-header {
+  text-align: center;
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.portfolio-kicker {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #a78bfa;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.projects-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.bracket-accent {
+  font-size: 32px;
+  font-weight: 300;
+  color: #8b5cf6;
+  opacity: 0.8;
+  font-family: 'Space Grotesk', sans-serif;
+  user-select: none;
+}
+
+.projects-main-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 5.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 4px 25px rgba(168, 85, 247, 0.4);
+}
+
+.projects-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c4b5cc;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================================
+   3D COVERFLOW STAGE: MIDDLE BIG, LEFT & RIGHT BACK
+   ========================================================================= */
+
+.coverflow-stage {
+  position: relative;
+  width: 100%;
+  height: 570px;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.coverflow-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Individual Card Wrapper */
+.coverflow-card {
+  position: absolute;
+  width: 380px;
+  height: 520px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.card-side-back {
+  filter: brightness(0.72) contrast(0.95);
+  transition: filter 0.4s ease;
+}
+
+.card-side-back:hover {
+  filter: brightness(0.85);
+}
+
+.card-center-big {
+  filter: brightness(1);
+}
+
+/* 3D Floor Shadow under the Card */
+.card-floor-depth-shadow {
+  position: absolute;
+  bottom: -22px;
+  left: 8%;
+  width: 84%;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.45) 0%, rgba(236, 72, 153, 0.2) 40%, transparent 75%);
+  filter: blur(12px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.shadow-middle-big {
+  bottom: -32px;
+  height: 38px;
+  background: radial-gradient(ellipse at center, rgba(236, 72, 153, 0.65) 0%, rgba(168, 85, 247, 0.35) 45%, transparent 80%);
+  filter: blur(16px);
+}
+
+/* =========================================================================
+   GEMSTONE 3D BEVEL FRAME (MATCHING SAMPLE IMAGE)
+   ========================================================================= */
+
+.gemstone-card-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, #2b104a 0%, #17082c 50%, #10051e 100%);
+  border-radius: 16px;
+  border: 3px solid #581c87;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(147, 51, 234, 0.35),
+    inset 0 0 25px rgba(168, 85, 247, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 16px;
+  box-sizing: border-box;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.card-center-big .gemstone-card-frame {
+  border-color: #7e22ce;
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.9),
+    0 0 45px rgba(236, 72, 153, 0.4),
+    0 0 20px rgba(168, 85, 247, 0.6),
+    inset 0 0 30px rgba(236, 72, 153, 0.2);
+}
+
+/* 4 Faceted Gemstone Corners */
+.gemstone-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.85));
+}
+
+.gem-tl { top: -8px; left: -8px; }
+.gem-tr { top: -8px; right: -8px; }
+.gem-bl { bottom: -8px; left: -8px; }
+.gem-br { bottom: -8px; right: -8px; }
+
+/* Metallic Bevel Details */
+.frame-bevel-top {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.8), rgba(255, 255, 255, 0.9), rgba(244, 63, 94, 0.8), transparent);
+}
+
+.frame-bevel-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 36px;
+  right: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+}
+
+.frame-side-tab {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 32px;
+  background: linear-gradient(180deg, #e11d48, #581c87, #e11d48);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.7);
+}
+.tab-left { left: -4px; }
+.tab-right { right: -4px; }
+
+/* Top Center Index Pill (e.g. 01 / 05) */
+.card-top-index-pill {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #3b0764 0%, #1e0938 100%);
+  border: 1px solid rgba(244, 63, 94, 0.7);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  padding: 3px 14px;
+  border-radius: 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff1f2;
+  letter-spacing: 1.5px;
+  z-index: 12;
+}
+
+/* Inner Canvas Area */
+.card-inner-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Top Screen Visual Preview */
+.card-screen-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+  background: #080312;
+}
+
+/* Screen Artworks */
+.screen-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Artwork 1: Shiv Safar Holidays */
+.screen-shiv-safar {
+  background: linear-gradient(180deg, #1e1136 0%, #3e1b4a 45%, #ea580c 80%, #fbbf24 100%);
+}
+
+.art-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.art-sun-glow {
+  position: absolute;
+  top: 15%;
+  right: 18%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, #f97316 60%, transparent 100%);
+  filter: blur(10px);
+}
+
+.art-airplane {
+  position: absolute;
+  top: 22%;
+  left: 45%;
+  width: 48px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+}
+.airplane-svg {
+  width: 100%;
+  height: auto;
+}
+
+.art-mountains {
+  position: absolute;
+  bottom: 25%;
+  width: 120%;
+  left: -10%;
+  height: 55%;
+  background: linear-gradient(180deg, #2e1065 0%, #15082e 100%);
+  clip-path: polygon(0 100%, 0 65%, 20% 40%, 38% 68%, 55% 25%, 72% 62%, 88% 35%, 100% 60%, 100% 100%);
+}
+
+.art-mountains-front {
+  position: absolute;
+  bottom: 20%;
+  width: 110%;
+  left: -5%;
+  height: 40%;
+  background: linear-gradient(180deg, #190833 0%, #0d031c 100%);
+  clip-path: polygon(0 100%, 0 50%, 25% 25%, 50% 60%, 75% 20%, 100% 45%, 100% 100%);
+}
+
+.art-road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  background: linear-gradient(180deg, #1c0f2b 0%, #0c0514 100%);
+  border-top: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.art-bus {
+  position: absolute;
+  bottom: 8px;
+  left: 20%;
+  width: 60%;
+  height: 48px;
+}
+
+.bus-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);
+  border-radius: 6px 12px 3px 3px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+  overflow: hidden;
+}
+
+.bus-windshield {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 25px;
+  height: 22px;
+  background: #1e293b;
+  border-radius: 2px 6px 2px 2px;
+}
+
+.bus-windows {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 5px;
+}
+.bus-windows span {
+  display: block;
+  width: 18px;
+  height: 16px;
+  background: #334155;
+  border-radius: 2px;
+}
+
+.bus-headlights {
+  position: absolute;
+  bottom: 6px;
+  right: 2px;
+  width: 8px;
+  height: 6px;
+  background: #fef08a;
+  box-shadow: 0 0 12px 4px #fbbf24;
+  border-radius: 2px;
+}
+
+/* Artwork 2: Aura Audio Experience */
+.screen-aura {
+  background: radial-gradient(circle at 50% 40%, #2e1065 0%, #120524 60%, #07010e 100%);
+}
+
+.art-earbuds-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.earbud-glow-cyan {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #06b6d4;
+  filter: blur(40px);
+  opacity: 0.35;
+  left: 25%;
+}
+
+.earbud-glow-pink {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #ec4899;
+  filter: blur(40px);
+  opacity: 0.4;
+  right: 25%;
+}
+
+.earbuds-case {
+  position: absolute;
+  bottom: 25px;
+  width: 100px;
+  height: 55px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #1e1136, #090312);
+  border: 1px solid rgba(236, 72, 153, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(236, 72, 153, 0.35);
+}
+
+.case-lid {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ec4899, #06b6d4, transparent);
+}
+
+.case-glow-ring {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ec4899;
+  box-shadow: 0 0 8px 2px #ec4899;
+}
+
+.earbud-left, .earbud-right {
+  position: absolute;
+  top: 45px;
+  width: 32px;
+  height: 48px;
+}
+.earbud-left { left: 32%; transform: rotate(-15deg); }
+.earbud-right { right: 32%; transform: rotate(15deg); }
+
+.bud-head {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b1248 0%, #110520 100%);
+  border: 1px solid rgba(6, 182, 212, 0.6);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+
+.bud-stem {
+  width: 8px;
+  height: 24px;
+  margin-left: 10px;
+  margin-top: -6px;
+  background: #19092c;
+  border-radius: 4px;
+  border-bottom: 2px solid #ec4899;
+}
+
+/* Artwork 3: Sikhar Fleet */
+.screen-fleet {
+  background: #090312;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.fleet-dashboard-mockup {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fleet-stat-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fleet-stat-pill {
+  flex: 1;
+  background: rgba(46, 16, 101, 0.4);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.pill-lbl { font-size: 8px; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.5px; }
+.fleet-stat-pill strong { font-size: 14px; font-family: 'Space Grotesk', sans-serif; color: #fff; }
+.green-txt { color: #4ade80 !important; text-shadow: 0 0 8px #4ade80; }
+.pink-txt { color: #f43f5e !important; text-shadow: 0 0 8px #f43f5e; }
+
+.fleet-chart-wave {
+  width: 100%;
+  height: 60px;
+}
+.chart-svg { width: 100%; height: 100%; }
+
+.fleet-donut-ring {
+  position: absolute;
+  bottom: 0;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 5px solid rgba(168, 85, 247, 0.2);
+  border-top-color: #ec4899;
+  border-right-color: #c084fc;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+/* Artwork 4: KAMUI */
+.screen-kamui {
+  background: radial-gradient(circle at 50% 40%, #3b0764 0%, #150529 70%, #0a0117 100%);
+}
+
+.kamui-blood-moon {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f472b6, #e11d48 60%, #881337 100%);
+  box-shadow: 0 0 35px #f43f5e, 0 0 70px rgba(244, 63, 94, 0.5);
+}
+
+.kamui-temple-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 70px;
+  background: #090214;
+  clip-path: polygon(50% 0, 75% 25%, 100% 25%, 90% 40%, 80% 40%, 80% 100%, 20% 100%, 20% 40%, 10% 40%, 0 25%, 25% 25%);
+}
+
+.kamui-sparks {
+  position: absolute;
+  top: 25%;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #fbcfe8;
+  letter-spacing: 24px;
+  text-shadow: 0 0 10px #ec4899;
+}
+
+/* Artwork 5: Mythos */
+.screen-mythos {
+  background: radial-gradient(circle at 50% 50%, #2e1065 0%, #120524 60%, #06010c 100%);
+}
+
+.mythos-tarot-duo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mythos-card-a, .mythos-card-b {
+  width: 55px;
+  height: 85px;
+  border-radius: 6px;
+  border: 1.5px solid #f59e0b;
+  background: linear-gradient(135deg, #2b1248, #110520);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+.mythos-card-a { transform: rotate(-12deg) translateX(-15px); }
+.mythos-card-b { transform: rotate(12deg) translateX(15px); }
+
+/* Common Overlay Typography in Mockup Screens */
+.art-overlay-text {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+}
+
+.art-brand-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e9d5ff;
+  background: rgba(15, 6, 26, 0.7);
+  backdrop-filter: blur(6px);
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.art-overlay-text h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 3px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.gold-text { color: #f59e0b; }
+.cyan-text { color: #06b6d4; }
+.purple-text { color: #c084fc; }
+.pink-text { color: #f43f5e; }
+
+.art-cta-mini {
+  font-size: 7.5px;
+  color: #d8b4fe;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* =========================================================================
+   BOTTOM INFO SECTION INSIDE THE GEMSTONE CARD
+   ========================================================================= */
+
+.card-meta-wrap {
+  position: relative;
+  padding: 14px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Category Pill Tag */
+.category-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  background: rgba(76, 29, 149, 0.35);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #d8b4fe;
+  letter-spacing: 0.3px;
+}
+
+.pill-icon {
+  color: #c084fc;
+}
+
+/* Title & Description */
+.project-title-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.project-desc-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #c4b5cc;
+  margin: 0 0 4px;
+  height: 38px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Action Buttons Row */
+.project-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+.icon-btns-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circle-act-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(46, 16, 101, 0.5);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  display: grid;
+  place-items: center;
+  color: #e9d5ff;
+  transition: all 0.25s ease;
+}
+
+.circle-act-btn:hover {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.7);
+}
+
+.actions-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(168, 85, 247, 0.25);
+}
+
+.view-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f472b6;
+  transition: all 0.25s ease;
+}
+
+.view-project-link:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.arrow-svg {
+  transition: transform 0.25s;
+}
+
+.view-project-link:hover .arrow-svg {
+  transform: translateX(4px);
+}
+
+/* =========================================================================
+   BOTTOM CAROUSEL CONTROLS BAR (MATCHING SAMPLE IMAGE)
+   ========================================================================= */
+
+.carousel-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.carousel-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ec4899;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(236, 72, 153, 0.4);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.carousel-nav-btn:hover {
+  background: #f43f5e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(244, 63, 94, 0.6);
+}
+
+.btn-icon-box {
+  display: grid;
+  place-items: center;
+}
+
+/* Center Progress Dashes & Autoplay Toggle */
+.carousel-center-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-dashes-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-pill {
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+  background: #3b0764;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dash-pill:hover {
+  background: #7e22ce;
+}
+
+.dash-pill.dash-active {
+  width: 38px;
+  background: #ec4899;
+  box-shadow: 0 0 12px #ec4899, 0 0 20px rgba(236, 72, 153, 0.6);
+}
+
+.autoplay-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 16, 101, 0.45);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 20px;
+  padding: 4px 10px;
+  color: #fbcfe8;
+  cursor: pointer;
+  font-size: 10px;
+  transition: all 0.25s ease;
+}
+
+.autoplay-toggle-btn:hover {
+  background: rgba(236, 72, 153, 0.2);
+  border-color: #ec4899;
+  color: #ffffff;
+}
+
+.autoplay-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .coverflow-stage {
+    height: 520px;
+  }
+  
+  .coverflow-card {
+    width: 320px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-showcase-section {
+    padding: 70px 0 80px;
+    min-height: auto;
+  }
+
+  .coverflow-stage {
+    height: 490px;
+    perspective: 800px;
+  }
+
+  .coverflow-card {
+    width: 280px;
+    height: 460px;
+  }
+
+  .card-side-back {
+    display: none; /* Show only centered card on small mobile screens */
+  }
+
+  .project-title-text {
+    font-size: 16px;
+  }
+
+  .carousel-controls-bar {
+    padding: 0;
+  }
+
+  .btn-label-text {
+    display: none;
+  }
+
+  .carousel-nav-btn {
+    padding: 10px 12px;
+  }
+}

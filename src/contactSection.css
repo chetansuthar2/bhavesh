@@ -1,0 +1,365 @@
+/* =========================================================================
+   SLIDE 05: CONTACT — LET'S TURN IDEAS INTO REALITY
+   ========================================================================= */
+
+.sp-slide-contact {
+  position: relative;
+  background: radial-gradient(ellipse 75% 70% at 24% 35%, #fffefd 0%, #faf4ec 62%, #f2e7da 100%);
+  padding: 84px clamp(24px, 5vw, 72px) 68px;
+}
+
+.sp-ct-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Studio Desk Foreground */
+.sp-ct-desk-floor {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: clamp(520px, 56vw, 840px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sp-ct-desk-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Main Content Stage */
+.sp-ct-stage {
+  position: relative;
+  z-index: 3;
+  width: min(1240px, 100%);
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: clamp(32px, 5vw, 78px);
+  align-items: center;
+  margin-top: -18px;
+}
+
+/* -------------------------------------------------------------------------
+   LEFT COLUMN
+   ------------------------------------------------------------------------- */
+.sp-ct-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sp-ct-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #142334;
+  margin-bottom: 14px;
+}
+
+.sp-ct-kicker-bar {
+  width: 28px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #d39239;
+  display: inline-block;
+}
+
+.sp-ct-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.6rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #112033;
+  margin: 0 0 20px;
+}
+
+.sp-ct-reality {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  background: linear-gradient(135deg, #b87322 0%, #df9d42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 4px;
+}
+
+.sp-ct-brush {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -10px;
+  width: calc(100% + 8px);
+  height: 16px;
+  pointer-events: none;
+}
+
+.sp-ct-bio {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #2f3a47;
+  margin: 0 0 24px;
+  max-width: 500px;
+}
+
+/* 3 Value Highlights */
+.sp-ct-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.sp-ct-hl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #142334;
+  padding-right: 18px;
+  border-right: 1px solid rgba(184, 132, 82, 0.35);
+}
+
+.sp-ct-hl-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.sp-ct-hl-item svg {
+  color: #c2802b;
+  flex-shrink: 0;
+}
+
+/* Primary Navy & Gold Pill Email CTA */
+.sp-ct-email-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #16283e 0%, #0f1d2f 100%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 16px 34px rgba(15, 29, 47, 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.sp-ct-email-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 42px rgba(15, 29, 47, 0.32);
+}
+
+.sp-ct-email-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sp-ct-email-left svg {
+  color: #e4a348;
+}
+
+.sp-ct-email-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ecc075 0%, #d38d30 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s ease;
+}
+
+.sp-ct-email-pill:hover .sp-ct-email-arrow {
+  transform: rotate(10deg) scale(1.05);
+}
+
+/* -------------------------------------------------------------------------
+   RIGHT COLUMN: FLOATING FROSTED CARD
+   ------------------------------------------------------------------------- */
+.sp-ct-card {
+  position: relative;
+  border-radius: 26px;
+  padding: clamp(26px, 3vw, 38px) clamp(24px, 2.8vw, 34px);
+  background: linear-gradient(155deg, rgba(255, 253, 250, 0.94) 0%, rgba(247, 238, 226, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(226, 179, 114, 0.65);
+  box-shadow:
+    0 28px 58px rgba(16, 32, 51, 0.13),
+    0 6px 16px rgba(196, 134, 52, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-ct-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #112033;
+  margin: 0 0 8px;
+}
+
+.sp-ct-card-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #4b5563;
+  margin: 0 0 22px;
+}
+
+.sp-ct-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.sp-ct-soc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(220, 206, 190, 0.85);
+  box-shadow: 0 4px 12px rgba(16, 32, 51, 0.05);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #142334;
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sp-ct-soc-btn:hover {
+  transform: translateY(-2px);
+  border-color: #d4943e;
+  box-shadow: 0 8px 18px rgba(16, 32, 51, 0.1);
+}
+
+.sp-ct-ig-icon,
+.sp-ct-dr-icon,
+.sp-ct-mail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-ct-mail-icon {
+  color: #d38d30;
+}
+
+.sp-ct-card-divider {
+  height: 1px;
+  background: rgba(184, 132, 82, 0.22);
+  margin: 24px 0;
+}
+
+.sp-ct-portfolio-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.25px solid #2b3a4b;
+  color: #112033;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sp-ct-port-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-ct-port-arrow {
+  color: #d38d30;
+  transition: transform 0.25s ease;
+}
+
+.sp-ct-portfolio-btn:hover {
+  background: #142334;
+  border-color: #142334;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sp-ct-portfolio-btn:hover .sp-ct-port-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE ADJUSTMENTS
+   ------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .sp-slide-contact {
+    padding: 92px 22px 84px;
+  }
+
+  .sp-ct-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 0;
+  }
+
+  .sp-ct-desk-floor {
+    opacity: 0.28;
+    width: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-ct-highlights {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sp-ct-hl-item {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .sp-ct-email-pill {
+    width: 100%;
+    padding: 7px 7px 7px 18px;
+    gap: 12px;
+  }
+
+  .sp-ct-email-left {
+    font-size: 0.84rem;
+  }
+
+  .sp-ct-desk-floor {
+    display: none;
+  }
+}

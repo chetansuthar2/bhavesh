@@ -1,0 +1,498 @@
+/* =========================================================================
+   SLIDE 03: SELECTED PROJECTS — ASYMMETRIC MOSAIC GALLERY
+   ========================================================================= */
+
+.sp-slide-work {
+  position: relative;
+  background:
+    radial-gradient(ellipse 75% 65% at 18% 20%, #fffdf9 0%, transparent 55%),
+    radial-gradient(ellipse 65% 60% at 85% 85%, #efe3d5 0%, transparent 55%),
+    linear-gradient(135deg, #fbf8f4 0%, #f7f0e7 52%, #f2e8dc 100%);
+  padding: 86px clamp(20px, 3.6vw, 56px) 66px;
+}
+
+.sp-work-stage {
+  position: relative;
+  width: min(1440px, 100%);
+  height: min(680px, calc(100vh - 144px));
+  min-height: 500px;
+  margin: auto;
+}
+
+/* -------------------------------------------------------------------------
+   LEFT EDITORIAL COLUMN (TOP HEADING + ARCHITECTURAL GUIDE + BOTTOM TITLE)
+   ------------------------------------------------------------------------- */
+.sp-work-left-col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 1%;
+  width: 270px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sp-work-head {
+  position: relative;
+  pointer-events: none;
+}
+
+.sp-work-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #182838;
+  margin-bottom: 6px;
+}
+
+.sp-work-kicker-bar {
+  width: 28px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b88452, #d4a068);
+  display: inline-block;
+}
+
+.sp-work-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.15rem, 3.15vw, 3.05rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: #142334;
+  margin: 0 0 8px;
+  white-space: nowrap;
+}
+
+.sp-work-title span {
+  background: linear-gradient(135deg, #a6672b 0%, #d4944e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sp-work-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #4b5563;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Interactive Synced Project Index List */
+.sp-work-index {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(184, 132, 82, 0.24);
+  border-bottom: 1px solid rgba(184, 132, 82, 0.24);
+  margin: auto 0;
+}
+
+.sp-work-idx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sp-work-idx-item:hover,
+.sp-work-idx-item.is-active {
+  background: rgba(255, 252, 248, 0.85);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(24, 40, 56, 0.05);
+}
+
+.sp-work-idx-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #b88452;
+  flex-shrink: 0;
+}
+
+.sp-work-idx-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.25s ease;
+}
+
+.sp-work-idx-item.is-active .sp-work-idx-name,
+.sp-work-idx-item:hover .sp-work-idx-name {
+  color: #142334;
+  font-weight: 700;
+}
+
+/* Bottom-Left Discipline Block */
+.sp-work-side-label {
+  position: relative;
+  pointer-events: none;
+}
+
+.sp-work-side-stack {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 3.1vw, 2.85rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #142334;
+}
+
+.sp-work-side-copper {
+  color: #b88452;
+}
+
+.sp-work-side-bar {
+  display: block;
+  width: 64px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b88452, #d4a068);
+  margin-top: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   ASYMMETRIC MOSAIC GALLERY BOARD
+   ------------------------------------------------------------------------- */
+.sp-mosaic-board {
+  position: absolute;
+  right: 0;
+  width: min(1140px, 84%);
+  top: 3%;
+  bottom: 1%;
+}
+
+.sp-mosaic-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.55s ease;
+}
+
+.sp-mosaic-pen-nib {
+  position: absolute;
+  left: 36.2%;
+  top: 2.2%;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(24, 40, 56, 0.1));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.sp-mosaic-board.is-expanded .sp-mosaic-pen-nib {
+  transform: translate(6px, -4px) rotate(4deg);
+}
+
+/* Studio Dot-Grid Texture Patches */
+.sp-mosaic-dotgrid {
+  position: absolute;
+  background-image: radial-gradient(rgba(154, 108, 68, 0.28) 1.3px, transparent 1.3px);
+  background-size: 12px 12px;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.6s ease;
+}
+
+.sp-dotgrid-tr {
+  right: -1%;
+  top: 2%;
+  width: 9%;
+  height: 30%;
+}
+
+.sp-dotgrid-bl {
+  left: 8%;
+  top: 66%;
+  width: 15%;
+  height: 28%;
+}
+
+.sp-mosaic-board.is-expanded .sp-mosaic-dotgrid {
+  opacity: 0.45;
+}
+
+/* Refined Dual-Layer Geometric Editorial Accents */
+.sp-mosaic-accent {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid rgba(184, 132, 82, 0.42);
+  border-radius: 6px;
+  background: rgba(255, 252, 248, 0.48);
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-mosaic-accent span {
+  position: absolute;
+  inset: 5px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(196, 146, 98, 0.28) 0%, rgba(184, 132, 82, 0.14) 100%);
+}
+
+.sp-acc-1 {
+  left: 11.8%;
+  top: 18.6%;
+  width: 11.8%;
+  height: 6.8%;
+}
+
+.sp-acc-2 {
+  left: 94.6%;
+  top: 6%;
+  width: 5.2%;
+  height: 26%;
+}
+
+.sp-acc-2 span {
+  background: linear-gradient(180deg, rgba(24, 40, 56, 0.14) 0%, rgba(184, 132, 82, 0.26) 100%);
+}
+
+.sp-acc-3 {
+  left: 14.8%;
+  top: 72.5%;
+  width: 8.6%;
+  height: 13%;
+}
+
+.sp-acc-4 {
+  left: 58.2%;
+  top: 92.8%;
+  width: 12.2%;
+  height: 4.8%;
+}
+
+.sp-mosaic-board.is-expanded .sp-mosaic-accent {
+  opacity: 0.45;
+}
+
+/* -------------------------------------------------------------------------
+   INDIVIDUAL MOSAIC TILES + CONTINUOUS CROSS-MOSAIC EXPANSION
+   ------------------------------------------------------------------------- */
+.sp-mosaic-tile {
+  position: absolute;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow:
+    0 12px 28px rgba(24, 40, 56, 0.11),
+    0 2px 6px rgba(24, 40, 56, 0.05);
+  transition:
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-mosaic-tile.is-hovered {
+  z-index: 4;
+  box-shadow:
+    0 18px 40px rgba(24, 40, 56, 0.16),
+    0 4px 10px rgba(24, 40, 56, 0.08);
+}
+
+/* Base individual project image */
+.sp-mosaic-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+/* Expanded continuous image layer across all tiles */
+.sp-mosaic-expanded-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.sp-mosaic-board.is-expanded .sp-mosaic-expanded-layer {
+  opacity: 1;
+}
+
+.sp-mosaic-expanded-slice {
+  position: absolute;
+  overflow: hidden;
+}
+
+.sp-mosaic-expanded-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+}
+
+.sp-mosaic-expanded-prev {
+  z-index: 1;
+}
+
+.sp-mosaic-expanded-curr {
+  z-index: 2;
+  animation: spMosaicCrossfade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spMosaicCrossfade {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .sp-work-stage {
+    height: min(520px, calc(100vh - 150px));
+  }
+
+  .sp-mosaic-board {
+    width: 80%;
+  }
+}
+
+@media (max-width: 900px) {
+  .sp-slide-work {
+    padding: 90px 20px 80px;
+  }
+
+  .sp-work-stage {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sp-work-left-col {
+    position: static;
+    width: 100%;
+    gap: 14px;
+  }
+
+  .sp-work-index {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .sp-work-head,
+  .sp-work-side-label {
+    position: static;
+    max-width: none;
+  }
+
+  .sp-work-title,
+  .sp-work-sub {
+    white-space: normal;
+  }
+
+  .sp-work-side-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+
+  .sp-work-side-bar {
+    margin-top: 8px;
+  }
+
+  .sp-mosaic-board {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    min-height: 360px;
+  }
+
+  .sp-mosaic-pen-nib,
+  .sp-mosaic-lines,
+  .sp-mosaic-dotgrid,
+  .sp-mosaic-accent {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-mosaic-board {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .sp-mosaic-tile {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: 150px !important;
+  }
+
+  /* On 2-column mobile grid, tap-to-preview expands the tapped tile cleanly */
+  .sp-mosaic-board.is-expanded .sp-mosaic-expanded-layer {
+    opacity: 0;
+  }
+
+  .sp-mosaic-tile.is-hovered {
+    grid-column: 1 / -1;
+    height: 240px !important;
+  }
+
+  .sp-mosaic-tile.is-hovered .sp-mosaic-expanded-layer {
+    opacity: 1;
+  }
+
+  .sp-mosaic-expanded-slice {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}

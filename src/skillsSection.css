@@ -1,0 +1,670 @@
+/* =========================================================================
+   SLIDE 04: CAPABILITIES & CRAFT (SLANTED PARALLELOGRAM STUDIO CARDS)
+   ========================================================================= */
+
+.sp-slide-skills {
+  position: relative;
+  background: radial-gradient(ellipse 75% 65% at 50% 45%, #fffefd 0%, #faf5ee 62%, #f4ebe0 100%);
+  padding: 84px clamp(20px, 4vw, 60px) 66px;
+}
+
+.sp-skills-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sp-skills-stage {
+  position: relative;
+  z-index: 2;
+  width: min(1340px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vh, 34px);
+}
+
+/* -------------------------------------------------------------------------
+   CENTERED HEADER
+   ------------------------------------------------------------------------- */
+.sp-skills-header {
+  text-align: center;
+}
+
+.sp-skills-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #162638;
+  margin-bottom: 6px;
+}
+
+.sp-skills-kicker-bar {
+  width: 28px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #c68d3f;
+  display: inline-block;
+}
+
+.sp-skills-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #102033;
+  margin: 0 0 8px;
+}
+
+.sp-skills-title span {
+  background: linear-gradient(135deg, #b87826 0%, #df9d42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sp-skills-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: #2f3b48;
+  margin: 0;
+}
+
+.sp-skills-sub b {
+  color: #c68d3f;
+  font-weight: 800;
+  margin: 0 4px;
+}
+
+/* -------------------------------------------------------------------------
+   3x2 SLANTED PARALLELOGRAM SKILL CARDS
+   ------------------------------------------------------------------------- */
+.sp-skills-mosaic-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 42px) clamp(26px, 3vw, 44px);
+  padding: 0 22px;
+}
+
+.sp-sk-card {
+  position: relative;
+  height: clamp(190px, 26.5vh, 248px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-sk-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px -8px -8px 8px;
+  border-radius: 20px;
+  background: rgba(217, 178, 134, 0.24);
+  transform: skewX(-14deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.sp-sk-card:hover {
+  transform: translateY(-6px);
+}
+
+.sp-sk-card:hover::before {
+  transform: skewX(-14deg) translate(3px, 4px);
+  opacity: 0.9;
+}
+
+.sp-sk-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e6d7c6;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  transform: skewX(-14deg);
+  box-shadow:
+    0 18px 36px rgba(16, 32, 51, 0.12),
+    0 4px 10px rgba(16, 32, 51, 0.05);
+  transition: box-shadow 0.38s ease, border-color 0.38s ease;
+}
+
+.sp-sk-card.has-gold-edge .sp-sk-frame {
+  border-top-color: #d99f4c;
+  border-left-color: #d99f4c;
+  box-shadow:
+    -3px -3px 0 0 rgba(217, 159, 76, 0.35),
+    0 18px 38px rgba(16, 32, 51, 0.14);
+}
+
+.sp-sk-card:hover .sp-sk-frame {
+  border-color: #d99f4c;
+  box-shadow:
+    0 24px 48px rgba(16, 32, 51, 0.18),
+    0 6px 14px rgba(198, 141, 63, 0.14);
+}
+
+.sp-sk-media-unskew {
+  position: absolute;
+  inset: -4% -16%;
+  transform: skewX(14deg);
+  overflow: hidden;
+}
+
+.sp-sk-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-sk-card:hover .sp-sk-photo {
+  transform: scale(1.04);
+}
+
+/* Floating Slanted White Pill Label */
+.sp-sk-pill {
+  position: absolute;
+  left: -14px;
+  bottom: -14px;
+  z-index: 4;
+  background: #ffffff;
+  border: 1px solid rgba(226, 214, 198, 0.85);
+  border-radius: 10px;
+  padding: 9px 22px 9px 16px;
+  transform: skewX(-14deg);
+  box-shadow: 0 10px 24px rgba(16, 32, 51, 0.13);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.sp-sk-card:hover .sp-sk-pill {
+  transform: skewX(-14deg) translateY(-2px);
+  border-color: rgba(217, 159, 76, 0.7);
+}
+
+.sp-sk-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transform: skewX(14deg);
+}
+
+.sp-sk-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c2802e;
+}
+
+.sp-sk-pill-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #102033;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   CUSTOM STUDIO COMPOSITIONS (VIDEO EDITING, UI/UX COMBO, SOCIAL CREATIVES)
+   ------------------------------------------------------------------------- */
+.sp-sk-studio {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Video Editing Studio */
+.sp-sk-video-studio {
+  background: radial-gradient(circle at 50% 35%, #eee1d2 0%, #cfb79d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-sk-desk-surface {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(180deg, #bfa68d 0%, #ab9077 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sp-sk-monitor {
+  position: relative;
+  width: 58%;
+  height: 76%;
+  margin-left: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.sp-sk-monitor-bezel {
+  width: 100%;
+  flex: 1;
+  background: #14171f;
+  border-radius: 8px 8px 0 0;
+  padding: 5px;
+  display: flex;
+  box-shadow: 0 14px 26px rgba(16, 20, 28, 0.32);
+}
+
+.sp-sk-monitor-screen {
+  width: 100%;
+  height: 100%;
+  background: #111319;
+  border-radius: 4px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sp-sk-nle-bar {
+  height: 7px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 3px;
+}
+
+.sp-sk-nle-bar span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.sp-sk-nle-top {
+  flex: 1.5;
+  display: grid;
+  grid-template-columns: 0.28fr 1fr 0.28fr;
+  gap: 4px;
+  min-height: 0;
+}
+
+.sp-sk-nle-bins,
+.sp-sk-nle-scopes {
+  background: #1a1e28;
+  border-radius: 3px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-sk-nle-bins i {
+  display: block;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #2f384a;
+}
+
+.sp-scope-wave {
+  flex: 1;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.2));
+}
+
+.sp-scope-bars {
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #64748b 30%, #94a3b8 30%, #94a3b8 65%, #475569 65%);
+  opacity: 0.5;
+}
+
+.sp-sk-nle-preview {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #140b24;
+}
+
+.sp-sk-nle-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-sk-nle-timeline {
+  position: relative;
+  flex: 0.85;
+  background: #191d27;
+  border-radius: 3px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sp-sk-track {
+  height: 6px;
+  border-radius: 2px;
+}
+
+.sp-trk-1 {
+  width: 82%;
+  background: linear-gradient(90deg, #6366f1 0%, #a855f7 60%, #d97706 100%);
+}
+
+.sp-trk-2 {
+  width: 90%;
+  margin-left: 6%;
+  background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 70%, #6366f1 100%);
+}
+
+.sp-trk-3 {
+  width: 72%;
+  margin-left: 12%;
+  background: linear-gradient(90deg, #c2802e 0%, #eab308 100%);
+}
+
+.sp-sk-playhead {
+  position: absolute;
+  left: 46%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: #f59e0b;
+}
+
+.sp-sk-monitor-chin {
+  width: 100%;
+  height: 9px;
+  background: linear-gradient(180deg, #d6d9df, #b4b9c2);
+  border-radius: 0 0 6px 6px;
+}
+
+.sp-sk-monitor-stand {
+  width: 22%;
+  height: 13px;
+  background: linear-gradient(180deg, #9ca3af, #6b7280);
+  border-radius: 0 0 4px 4px;
+}
+
+/* Compact Matte Clapperboard */
+.sp-sk-clapper {
+  position: absolute;
+  left: 17%;
+  bottom: 13%;
+  width: 19%;
+  height: 39%;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+  z-index: 3;
+}
+
+.sp-sk-clapper-top {
+  height: 22%;
+  background: repeating-linear-gradient(
+    -55deg,
+    #18181b 0 6px,
+    #f8fafc 6px 12px
+  );
+  border-radius: 3px 3px 0 0;
+  transform: rotate(-9deg);
+  transform-origin: left bottom;
+}
+
+.sp-sk-clapper-body {
+  height: 78%;
+  background: #181a20;
+  border-radius: 0 0 4px 4px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sp-sk-clapper-body span {
+  height: 9px;
+  background: repeating-linear-gradient(-55deg, #18181b 0 6px, #f8fafc 6px 12px);
+}
+
+.sp-sk-clapper-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-sk-clapper-meta i {
+  display: block;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Social Creatives Studio */
+.sp-sk-social-studio {
+  background: radial-gradient(circle at 50% 45%, #fbf5ee 0%, #e7d0b8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-sk-soc-phone {
+  position: relative;
+  width: 32%;
+  height: 83%;
+  background: #ffffff;
+  border: 3.5px solid #1b222d;
+  border-radius: 17px;
+  padding: 8px 7px 7px;
+  transform: rotate(7deg);
+  box-shadow: 0 18px 34px rgba(16, 32, 51, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.sp-sk-soc-island {
+  width: 28%;
+  height: 4px;
+  border-radius: 999px;
+  background: #1b222d;
+  margin: 0 auto;
+}
+
+.sp-sk-soc-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sp-sk-soc-avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c68d3f, #182838);
+  flex-shrink: 0;
+}
+
+.sp-sk-soc-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.sp-sk-soc-meta i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #d1d5db;
+}
+
+.sp-sk-soc-meta i:last-child {
+  width: 58%;
+}
+
+.sp-sk-soc-post {
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sp-sk-soc-post img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-sk-soc-actions {
+  display: flex;
+  gap: 5px;
+  padding: 1px 2px;
+}
+
+.sp-soc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5e7eb;
+}
+
+.sp-soc-dot:first-child {
+  background: #f43f5e;
+}
+
+.sp-sk-soc-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Glossy 3D Floating Social App Icons */
+.sp-sk-badge-ig,
+.sp-sk-badge-heart,
+.sp-sk-badge-fb,
+.sp-sk-badge-in {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 12px 24px rgba(16, 32, 51, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.sp-sk-badge-ig {
+  left: 20%;
+  top: 38%;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #7c3aed 100%);
+  transform: rotate(-8deg);
+}
+
+.sp-sk-badge-ig span {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 2.2px solid #ffffff;
+}
+
+.sp-sk-badge-heart {
+  right: 22%;
+  top: 15%;
+  width: 32px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #fb7185, #e11d48);
+  transform: rotate(8deg);
+}
+
+.sp-sk-badge-fb {
+  right: 17%;
+  top: 38%;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+  font-size: 1.08rem;
+  transform: rotate(-10deg);
+}
+
+.sp-sk-badge-in {
+  right: 22%;
+  bottom: 16%;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #0ea5e9, #0a66c2);
+  font-size: 0.9rem;
+  transform: rotate(10deg);
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE ADJUSTMENTS
+   ------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .sp-skills-mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-slide-skills {
+    padding: 90px 18px 82px;
+  }
+
+  .sp-skills-mosaic-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .sp-sk-card {
+    height: 195px;
+  }
+
+  .sp-sk-card::before,
+  .sp-sk-frame,
+  .sp-sk-media-unskew,
+  .sp-sk-pill,
+  .sp-sk-pill-inner {
+    transform: none;
+  }
+
+  .sp-sk-media-unskew {
+    inset: 0;
+  }
+
+  .sp-sk-pill {
+    left: 12px;
+    bottom: -10px;
+  }
+
+  .sp-sk-card:hover .sp-sk-pill {
+    transform: translateY(-2px);
+  }
+}

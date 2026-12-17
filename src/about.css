@@ -1,0 +1,670 @@
+/* =========================================================================
+   ABOUT ME SECTION (LUFFY ARTWORK WITH SLEEPING / STANDING FLOOR TAROT CARDS)
+   ========================================================================= */
+
+.about-me-hero {
+  position: relative;
+  width: 100%;
+  min-height: 1040px;
+  height: clamp(1020px, 75vw, 1260px);
+  overflow: hidden;
+  background-color: #170924;
+  border-top: 1px solid rgba(240, 195, 239, 0.12);
+  border-bottom: 1px solid rgba(240, 195, 239, 0.12);
+  display: flex;
+  align-items: center;
+}
+
+/* Background Artwork Layer (Anchored to center top with extended wooden floor at bottom) */
+.about-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  z-index: 1;
+}
+
+/* Smooth Vignette on Left for Typography Contrast */
+.about-vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 10, 31, 0.98) 0%,
+    rgba(20, 10, 31, 0.93) 32%,
+    rgba(20, 10, 31, 0.52) 50%,
+    rgba(20, 10, 31, 0.12) 72%,
+    transparent 88%
+  );
+  pointer-events: none;
+}
+
+/* Master Stage Canvas */
+.about-stage-arena {
+  position: relative;
+  z-index: 2;
+  width: min(1520px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+}
+
+/* =========================================================================
+   LEFT SIDE: UI TEXT & 3 ULTRA-PREMIUM GLASSMORPHIC SERVICE CARDS
+   ========================================================================= */
+
+.about-left-col {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: clamp(10px, 2.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  max-width: 510px;
+  z-index: 10;
+}
+
+.about-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 3.8px;
+  color: #cbb4d6;
+  margin-bottom: 22px;
+}
+
+.about-kicker-row .pipe-sep {
+  color: #8c6d9a;
+  font-weight: 300;
+  opacity: 0.7;
+}
+
+/* Heading Box */
+.about-title-box {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.about-heading {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: clamp(48px, 5.6vw, 76px);
+  letter-spacing: 2px;
+  line-height: 1.0;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8), 0 0 40px rgba(230, 180, 255, 0.15);
+}
+
+.about-stroke-wrap {
+  position: relative;
+  margin-top: -6px;
+}
+
+.about-brush-stroke {
+  width: clamp(190px, 22vw, 255px);
+  height: 22px;
+  display: block;
+}
+
+/* Bio Description */
+.about-bio-wrap {
+  margin-bottom: 24px;
+  max-width: 480px;
+}
+
+.about-bio {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #eedff5;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.2px;
+}
+
+.designer-name {
+  color: #fde047;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
+}
+
+.about-bio-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #cbbad4;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.15px;
+}
+
+.designer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-item {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #fef08a;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 20px;
+  padding: 4px 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* Divider Rule */
+.about-rule {
+  width: 100%;
+  max-width: 460px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin-bottom: 26px;
+  transform-origin: left;
+}
+
+/* 3 Ultra-Premium Glassmorphic Service Cards */
+.premium-services-grid,
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.premium-skill-card,
+.glass-skill-card {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(34, 18, 48, 0.82) 0%, rgba(18, 9, 26, 0.94) 100%);
+  border: 1.5px solid rgba(255, 200, 80, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 150, 0.45), 0 10px 28px rgba(0, 0, 0, 0.5);
+  padding: 16px 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+}
+
+.card-ambient-glow {
+  position: absolute;
+  inset: -20px;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.premium-skill-card:hover,
+.glass-skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 150, 0.65), 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.4);
+}
+
+.premium-skill-card:hover .card-ambient-glow,
+.glass-skill-card:hover .card-ambient-glow {
+  opacity: 0.9;
+}
+
+.skill-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skill-icon-jewel {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 215, 100, 0.4);
+  display: grid;
+  place-items: center;
+  color: #fbbf24;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+  transition: transform 0.3s, background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.premium-skill-card:hover .skill-icon-jewel,
+.glass-skill-card:hover .skill-icon-jewel {
+  transform: scale(1.08);
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #fbbf24;
+  color: #fef08a;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+}
+
+.skill-numeral {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f59e0b;
+  opacity: 0.9;
+  letter-spacing: 1.5px;
+}
+
+.skill-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.skill-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gold-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffb703;
+  box-shadow: 0 0 8px #ffb703, 0 0 14px rgba(255, 183, 3, 0.7);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.skill-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.skill-subtag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8.8px;
+  color: #c4b5cc;
+  letter-spacing: 0.6px;
+  margin-left: 13px;
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   RIGHT SIDE: DEDICATED FLOOR STAGE (COMPLETELY BELOW LUFFY ON THE FLOOR)
+   ========================================================================= */
+
+.wooden-floor-stage {
+  position: absolute;
+  bottom: 24px;
+  right: clamp(60px, 7vw, 140px);
+  width: clamp(560px, 46vw, 700px);
+  height: 340px;
+  z-index: 15;
+}
+
+/* Floor Ambient Candlelight Aura */
+.floor-ambient-glow {
+  position: absolute;
+  bottom: 10px;
+  left: 5%;
+  width: 90%;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 170, 0, 0.45) 0%, rgba(255, 120, 0, 0.18) 50%, transparent 75%);
+  filter: blur(32px);
+  pointer-events: none;
+  animation: floorCandleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes floorCandleGlow {
+  0% { opacity: 0.8; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+
+/* 3D Perspective Floor Arena */
+.floor-cards-perspective-arena {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  perspective: 950px;
+  perspective-origin: 50% 30%;
+}
+
+/* Individual Floor Tarot Card (Exact Image 1 Dimensions & Border) */
+.floor-tarot-card {
+  position: absolute;
+  width: 136px;
+  height: 182px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Inner Card Structure - Glowing Golden Border & Dark Core */
+.floor-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, #18091f 0%, #2a112f 50%, #120717 100%);
+  border-radius: 10px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2.5px solid #ffaa00;
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.9), 0 0 38px rgba(255, 130, 0, 0.45), inset 0 0 14px rgba(255, 170, 0, 0.3);
+  overflow: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  user-select: none;
+}
+
+/* Standing Active State Card */
+.card-standing .floor-card-inner {
+  border-color: #ffd700;
+  box-shadow: 0 0 38px rgba(255, 215, 0, 0.98), 0 0 80px rgba(255, 150, 0, 0.65), inset 0 0 25px rgba(255, 210, 50, 0.5);
+  animation: standingCardHover 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes standingCardHover {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* Sleeping Position Style */
+.card-sleeping .floor-card-inner {
+  opacity: 0.96;
+}
+
+/* Gold Inset Frame */
+.card-inner-gold {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255, 215, 80, 0.75);
+  border-radius: 7px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Filigree Corners */
+.filigree {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 5;
+  pointer-events: none;
+}
+.filigree-tl { top: 6px; left: 6px; }
+.filigree-tr { top: 6px; right: 6px; }
+.filigree-bl { bottom: 6px; left: 6px; }
+.filigree-br { bottom: 6px; right: 6px; }
+
+/* Ship Helm Watermark (Behind the Badge - Exact match to Image 1) */
+.card-helm-watermark {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.helm-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Center Software Symbol */
+.card-center-symbol {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+/* Ambient colored halo behind badge */
+.badge-glow-halo {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(6px);
+}
+
+.sw-symbol {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  transition: transform 0.3s;
+}
+
+.card-standing .sw-symbol {
+  transform: scale(1.08);
+}
+
+.sw-adobe-text {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Card Bottom Info */
+.card-bottom-info {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin-top: auto;
+  padding-bottom: 5px;
+}
+
+.card-sw-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  margin: 0 0 3px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 190, 40, 0.5);
+  white-space: nowrap;
+}
+
+.card-sw-cat {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 7.2px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #fde047;
+  font-weight: 700;
+  display: block;
+  opacity: 0.95;
+}
+
+/* Floor Candlelight Shadow & Reflection */
+.card-wooden-reflection {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.reflection-sleeping {
+  bottom: -10px;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(255, 170, 0, 0.6) 0%, rgba(255, 120, 0, 0.22) 45%, transparent 75%);
+  filter: blur(6px);
+}
+
+.reflection-lifted {
+  bottom: -18px;
+  height: 24px;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 30, 0.85) 0%, rgba(255, 140, 0, 0.4) 40%, transparent 80%);
+  filter: blur(10px);
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .about-me-hero {
+    height: auto;
+    min-height: 980px;
+    padding: 60px 0;
+  }
+
+  .about-vignette-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 10, 31, 0.97) 0%,
+      rgba(20, 10, 31, 0.9) 45%,
+      rgba(20, 10, 31, 0.6) 100%
+    );
+  }
+
+  .about-left-col {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .about-bio {
+    max-width: 580px;
+  }
+
+  .premium-services-grid {
+    justify-content: center;
+  }
+
+  .wooden-floor-stage {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    height: 280px;
+  }
+
+  .floor-tarot-card {
+    width: 112px;
+    height: 154px;
+  }
+
+  .sw-symbol {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sw-adobe-text {
+    font-size: 17px;
+  }
+
+  .card-helm-watermark {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-me-hero {
+    min-height: 920px;
+  }
+
+  .about-stage-arena {
+    width: calc(100% - 32px);
+  }
+
+  .about-kicker-row {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    gap: 10px;
+  }
+
+  .about-heading {
+    font-size: 42px;
+  }
+
+  .about-brush-stroke {
+    width: 175px;
+  }
+
+  .about-bio {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .premium-services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .wooden-floor-stage {
+    height: 230px;
+    max-width: 380px;
+  }
+
+  .floor-tarot-card {
+    width: 84px;
+    height: 122px;
+  }
+
+  .sw-symbol {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+
+  .sw-adobe-text {
+    font-size: 14px;
+  }
+
+  .card-sw-title {
+    font-size: 8px;
+  }
+
+  .card-sw-cat {
+    font-size: 5.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .card-helm-watermark {
+    width: 70px;
+    height: 70px;
+  }
+}
