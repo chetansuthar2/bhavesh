@@ -181,7 +181,7 @@
 .sp-mosaic-board {
   position: absolute;
   right: 0;
-  width: min(1140px, 84%);
+  width: min(1140px, calc(100% - 275px));
   top: 3%;
   bottom: 1%;
 }
@@ -293,7 +293,7 @@
 }
 
 /* -------------------------------------------------------------------------
-   INDIVIDUAL MOSAIC TILES + CONTINUOUS CROSS-MOSAIC EXPANSION
+   INDIVIDUAL MOSAIC TILES + SEAMLESS GAP-FREE EXPANSION
    ------------------------------------------------------------------------- */
 .sp-mosaic-tile {
   position: absolute;
@@ -304,19 +304,24 @@
   border: 3px solid #ffffff;
   cursor: pointer;
   z-index: 2;
+  opacity: 1;
   box-shadow:
     0 12px 28px rgba(24, 40, 56, 0.11),
     0 2px 6px rgba(24, 40, 56, 0.05);
   transition:
-    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep invisible tile hit-regions active under the unified layer so moving across tiles switches smoothly */
+.sp-mosaic-board.is-expanded .sp-mosaic-tile {
+  opacity: 0;
+  transform: scale(0.985);
 }
 
 .sp-mosaic-tile.is-hovered {
-  z-index: 4;
-  box-shadow:
-    0 18px 40px rgba(24, 40, 56, 0.16),
-    0 4px 10px rgba(24, 40, 56, 0.08);
+  z-index: 6;
 }
 
 /* Base individual project image */
@@ -326,29 +331,48 @@
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
 }
 
-/* Expanded continuous image layer across all tiles */
-.sp-mosaic-expanded-layer {
+/* Unified gap-free, uncut continuous showcase layer */
+.sp-mosaic-unified {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
+  container-type: size;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sp-mosaic-board.is-expanded .sp-mosaic-expanded-layer {
+.sp-mosaic-board.is-expanded .sp-mosaic-unified {
   opacity: 1;
+  transform: scale(1);
 }
 
-.sp-mosaic-expanded-slice {
-  position: absolute;
+.sp-mosaic-unified-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(min(100cqw - 8px, (100cqh - 8px) * var(--proj-ar-w, 4) / var(--proj-ar-h, 3)) + 8px);
+  height: calc(min(100cqh - 8px, (100cqw - 8px) * var(--proj-ar-h, 3) / var(--proj-ar-w, 4)) + 8px);
+  border-radius: 16px;
   overflow: hidden;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 24px 56px rgba(24, 40, 56, 0.18),
+    0 6px 16px rgba(24, 40, 56, 0.08);
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sp-mosaic-expanded-img {
+.sp-mosaic-unified-img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -359,23 +383,22 @@
   user-select: none;
 }
 
-.sp-mosaic-expanded-prev {
+.sp-mosaic-unified-prev {
   z-index: 1;
 }
 
-.sp-mosaic-expanded-curr {
+.sp-mosaic-unified-curr {
   z-index: 2;
-  animation: spMosaicCrossfade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  object-fit: contain;
+  animation: spMosaicCrossfade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes spMosaicCrossfade {
   from {
     opacity: 0;
-    transform: scale(1.015);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -387,8 +410,12 @@
     height: min(520px, calc(100vh - 150px));
   }
 
+  .sp-work-left-col {
+    width: 240px;
+  }
+
   .sp-mosaic-board {
-    width: 80%;
+    width: calc(100% - 252px);
   }
 }
 
@@ -475,24 +502,23 @@
     height: 150px !important;
   }
 
-  /* On 2-column mobile grid, tap-to-preview expands the tapped tile cleanly */
-  .sp-mosaic-board.is-expanded .sp-mosaic-expanded-layer {
-    opacity: 0;
+  /* On 2-column mobile grid, tap-to-preview expands the tapped tile cleanly with full uncut image */
+  .sp-mosaic-unified {
+    display: none;
+  }
+
+  .sp-mosaic-board.is-expanded .sp-mosaic-tile {
+    opacity: 1;
+    transform: none;
   }
 
   .sp-mosaic-tile.is-hovered {
     grid-column: 1 / -1;
-    height: 240px !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
   }
 
-  .sp-mosaic-tile.is-hovered .sp-mosaic-expanded-layer {
-    opacity: 1;
-  }
-
-  .sp-mosaic-expanded-slice {
-    left: 0 !important;
-    top: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+  .sp-mosaic-tile.is-hovered .sp-mosaic-base-img {
+    object-fit: contain;
   }
 }

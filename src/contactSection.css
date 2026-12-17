@@ -4,45 +4,47 @@
 
 .sp-slide-contact {
   position: relative;
-  background: radial-gradient(ellipse 75% 70% at 24% 35%, #fffefd 0%, #faf4ec 62%, #f2e7da 100%);
-  padding: 84px clamp(24px, 5vw, 72px) 68px;
+  background: #f9f3eb;
+  padding: 74px clamp(28px, 5.5vw, 84px) 92px;
 }
 
-.sp-ct-waves {
+.sp-ct-backdrop {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sp-ct-backdrop-img {
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Studio Desk Foreground */
-.sp-ct-desk-floor {
-  position: absolute;
-  right: 0;
-  bottom: 58px;
-  width: clamp(520px, 56vw, 840px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.sp-ct-desk-svg {
-  width: 100%;
-  height: auto;
+  object-fit: cover;
+  object-position: right bottom;
   display: block;
+}
+
+.sp-ct-backdrop-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(253, 249, 244, 0.65) 0%,
+    rgba(253, 249, 244, 0.22) 48%,
+    rgba(253, 249, 244, 0) 76%
+  );
 }
 
 /* Main Content Stage */
 .sp-ct-stage {
   position: relative;
   z-index: 3;
-  width: min(1240px, 100%);
+  width: min(1280px, 100%);
   display: grid;
-  grid-template-columns: 1.18fr 1fr;
-  gap: clamp(32px, 5vw, 78px);
+  grid-template-columns: 1.12fr 0.96fr;
+  gap: clamp(36px, 5.5vw, 86px);
   align-items: center;
-  margin-top: -18px;
+  margin-top: -44px;
 }
 
 /* -------------------------------------------------------------------------
@@ -76,12 +78,12 @@
 
 .sp-ct-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.6rem, 4.4vw, 3.85rem);
+  font-size: clamp(2.85rem, 4.7vw, 4.35rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   color: #112033;
-  margin: 0 0 20px;
+  margin: 0 0 22px;
 }
 
 .sp-ct-reality {
@@ -201,15 +203,15 @@
 .sp-ct-card {
   position: relative;
   border-radius: 26px;
-  padding: clamp(26px, 3vw, 38px) clamp(24px, 2.8vw, 34px);
-  background: linear-gradient(155deg, rgba(255, 253, 250, 0.94) 0%, rgba(247, 238, 226, 0.88) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid rgba(226, 179, 114, 0.65);
+  padding: clamp(28px, 3.2vw, 40px) clamp(26px, 3vw, 38px);
+  background: linear-gradient(150deg, rgba(255, 253, 250, 0.88) 0%, rgba(248, 240, 230, 0.82) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(224, 178, 114, 0.72);
   box-shadow:
-    0 28px 58px rgba(16, 32, 51, 0.13),
-    0 6px 16px rgba(196, 134, 52, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 28px 60px rgba(16, 32, 51, 0.14),
+    0 8px 20px rgba(196, 134, 52, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   display: flex;
   flex-direction: column;
 }
@@ -331,9 +333,13 @@
     margin-top: 0;
   }
 
-  .sp-ct-desk-floor {
-    opacity: 0.28;
-    width: 440px;
+  .sp-ct-backdrop-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(253, 249, 244, 0.84) 0%,
+      rgba(253, 249, 244, 0.65) 65%,
+      rgba(253, 249, 244, 0.35) 100%
+    );
   }
 }
 
@@ -357,9 +363,5 @@
 
   .sp-ct-email-left {
     font-size: 0.84rem;
-  }
-
-  .sp-ct-desk-floor {
-    display: none;
   }
 }

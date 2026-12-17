@@ -15,6 +15,8 @@ const MOSAIC_PROJECTS = [
     title: 'Brand Identity & Logo Design',
     subtitle: 'Brandstyle Stationery Suite',
     image: projBrandstyleImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 0, y: 27, w: 23.8, h: 35.5 },
   },
   {
@@ -22,6 +24,8 @@ const MOSAIC_PROJECTS = [
     title: 'Website UI/UX Design',
     subtitle: 'Modern Interior Studio',
     image: projInteriorImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 24.7, y: 17, w: 24.2, h: 34.5 },
   },
   {
@@ -29,6 +33,8 @@ const MOSAIC_PROJECTS = [
     title: 'Mobile App Design',
     subtitle: 'Vrat Smaran App UI',
     image: projMobileAppImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 24.7, y: 52.9, w: 23.2, h: 44.5 },
   },
   {
@@ -36,6 +42,8 @@ const MOSAIC_PROJECTS = [
     title: 'Packaging Design',
     subtitle: 'Organic Masoor Dal Pouch',
     image: projMasoorImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 49.8, y: 7, w: 20.8, h: 42.5 },
   },
   {
@@ -43,6 +51,8 @@ const MOSAIC_PROJECTS = [
     title: 'Social Media Creatives',
     subtitle: 'Premium Tea Blend Campaign',
     image: projTeaImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 71.5, y: 0, w: 22.2, h: 32.5 },
   },
   {
@@ -50,6 +60,8 @@ const MOSAIC_PROJECTS = [
     title: 'Exhibition & Marketing Design',
     subtitle: '3D Pavilion Booth Design',
     image: projBoothImg,
+    aspectW: 16,
+    aspectH: 9,
     layout: { x: 71.5, y: 33.9, w: 28.5, h: 30 },
   },
   {
@@ -57,6 +69,8 @@ const MOSAIC_PROJECTS = [
     title: 'Brochure & Print Design',
     subtitle: 'The Ridgeway Villa Spread',
     image: projBrochureImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 48.8, y: 50.9, w: 21.8, h: 40.5 },
   },
   {
@@ -64,6 +78,8 @@ const MOSAIC_PROJECTS = [
     title: 'Dashboard UI Design',
     subtitle: 'Analytics SaaS Platform',
     image: projDashboardImg,
+    aspectW: 4,
+    aspectH: 3,
     layout: { x: 71.5, y: 65.3, w: 24.5, h: 32.1 },
   },
 ];
@@ -281,7 +297,7 @@ export default function SelectedProjectsSection() {
             <span />
           </div>
 
-          {/* 8 Asymmetric Mosaic Tiles */}
+          {/* 8 Asymmetric Mosaic Tiles (stay hover-active to switch smoothly) */}
           {MOSAIC_PROJECTS.map((project) => {
             const { x, y, w, h } = project.layout;
             const isTileHovered = hoveredId === project.id;
@@ -299,42 +315,39 @@ export default function SelectedProjectsSection() {
                 onMouseEnter={() => activateProject(project)}
                 onClick={() => handleTileClick(project)}
               >
-                {/* Default Individual Project Image */}
                 <img
                   src={project.image}
                   alt={project.title}
                   className="sp-mosaic-base-img"
                 />
-
-                {/* Continuous Cross-Mosaic Expanded Image Slice */}
-                <div className="sp-mosaic-expanded-layer" aria-hidden="true">
-                  <div
-                    className="sp-mosaic-expanded-slice"
-                    style={{
-                      left: `${-(x / w) * 100}%`,
-                      top: `${-(y / h) * 100}%`,
-                      width: `${(100 / w) * 100}%`,
-                      height: `${(100 / h) * 100}%`,
-                    }}
-                  >
-                    {prevProject && (
-                      <img
-                        src={prevProject.image}
-                        alt=""
-                        className="sp-mosaic-expanded-img sp-mosaic-expanded-prev"
-                      />
-                    )}
-                    <img
-                      key={`${displayProject.id}-${transitionKey}`}
-                      src={displayProject.image}
-                      alt=""
-                      className="sp-mosaic-expanded-img sp-mosaic-expanded-curr"
-                    />
-                  </div>
-                </div>
               </figure>
             );
           })}
+
+          {/* Seamless, Gap-Free, Uncut Full-Frame Showcase on Hover */}
+          <div className="sp-mosaic-unified" aria-hidden={!isExpanded}>
+            <div
+              className="sp-mosaic-unified-frame"
+              style={{
+                '--proj-ar-w': displayProject.aspectW,
+                '--proj-ar-h': displayProject.aspectH,
+              }}
+            >
+              {prevProject && (
+                <img
+                  src={prevProject.image}
+                  alt=""
+                  className="sp-mosaic-unified-img sp-mosaic-unified-prev"
+                />
+              )}
+              <img
+                key={`${displayProject.id}-${transitionKey}`}
+                src={displayProject.image}
+                alt={displayProject.title}
+                className="sp-mosaic-unified-img sp-mosaic-unified-curr"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
