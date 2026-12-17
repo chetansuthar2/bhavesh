@@ -84,12 +84,18 @@ const MOSAIC_PROJECTS = [
   },
 ];
 
-export default function SelectedProjectsSection() {
+export default function SelectedProjectsSection({ stateClass = '', isActive = true }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [displayProject, setDisplayProject] = useState(MOSAIC_PROJECTS[0]);
   const [prevProject, setPrevProject] = useState(null);
   const [transitionKey, setTransitionKey] = useState(0);
   const leaveTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isActive) {
+      setHoveredId(null);
+    }
+  }, [isActive]);
 
   useEffect(() => {
     return () => {
@@ -142,7 +148,11 @@ export default function SelectedProjectsSection() {
   const isExpanded = hoveredId !== null;
 
   return (
-    <section className="sp-slide sp-slide-work" aria-label="Selected Projects">
+    <section
+      className={`sp-slide sp-slide-work ${stateClass}`}
+      aria-label="Selected Projects"
+      aria-hidden={!isActive}
+    >
       <div className="sp-work-stage">
         {/* Left Editorial Column: Top Heading + Interactive Index + Bottom Title */}
         <aside className="sp-work-left-col">
@@ -171,6 +181,7 @@ export default function SelectedProjectsSection() {
                   key={project.id}
                   type="button"
                   className={`sp-work-idx-item ${isItemActive ? 'is-active' : ''}`}
+                  style={{ '--idx-i': idx }}
                   onMouseEnter={() => activateProject(project)}
                   onClick={() => handleTileClick(project)}
                 >
@@ -298,7 +309,7 @@ export default function SelectedProjectsSection() {
           </div>
 
           {/* 8 Asymmetric Mosaic Tiles (stay hover-active to switch smoothly) */}
-          {MOSAIC_PROJECTS.map((project) => {
+          {MOSAIC_PROJECTS.map((project, idx) => {
             const { x, y, w, h } = project.layout;
             const isTileHovered = hoveredId === project.id;
 
@@ -311,15 +322,18 @@ export default function SelectedProjectsSection() {
                   top: `${y}%`,
                   width: `${w}%`,
                   height: `${h}%`,
+                  '--tile-i': idx,
                 }}
                 onMouseEnter={() => activateProject(project)}
                 onClick={() => handleTileClick(project)}
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="sp-mosaic-base-img"
-                />
+                <div className="sp-mosaic-tile-card">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="sp-mosaic-base-img"
+                  />
+                </div>
               </figure>
             );
           })}

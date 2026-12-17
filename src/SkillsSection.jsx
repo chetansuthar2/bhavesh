@@ -154,9 +154,13 @@ function SkillCardVisual({ item }) {
   );
 }
 
-export default function SkillsSection() {
+export default function SkillsSection({ stateClass = '', isActive = true }) {
   return (
-    <section className="sp-slide sp-slide-skills" aria-label="Capabilities and Craft">
+    <section
+      className={`sp-slide sp-slide-skills ${stateClass}`}
+      aria-label="Capabilities and Craft"
+      aria-hidden={!isActive}
+    >
       {/* Flowing Gold & Cream Silk Wave Ribbons */}
       <svg
         className="sp-skills-waves"
@@ -231,12 +235,13 @@ export default function SkillsSection() {
 
         {/* 6 Slanted Parallelogram Skill Cards (3x2 Grid) */}
         <div className="sp-skills-mosaic-grid">
-          {CAPABILITIES.map((item) => {
+          {CAPABILITIES.map((item, idx) => {
             const Icon = item.icon;
             return (
               <article
                 className={`sp-sk-card ${item.featuredGoldEdge ? 'has-gold-edge' : ''}`}
                 key={item.id}
+                style={{ '--sk-i': idx }}
               >
                 <div className="sp-sk-frame">
                   <div className="sp-sk-media-unskew">

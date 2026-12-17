@@ -298,20 +298,24 @@
 .sp-mosaic-tile {
   position: absolute;
   margin: 0;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 1;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-mosaic-tile-card {
+  width: 100%;
+  height: 100%;
   border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
   border: 3px solid #ffffff;
-  cursor: pointer;
-  z-index: 2;
-  opacity: 1;
   box-shadow:
     0 12px 28px rgba(24, 40, 56, 0.11),
     0 2px 6px rgba(24, 40, 56, 0.05);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Keep invisible tile hit-regions active under the unified layer so moving across tiles switches smoothly */
@@ -322,6 +326,59 @@
 
 .sp-mosaic-tile.is-hovered {
   z-index: 6;
+}
+
+/* Entrance Choreography when Slide 03 becomes Active */
+.sp-slide-work.is-active .sp-work-head {
+  animation: spRiseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.sp-slide-work.is-active .sp-work-idx-item {
+  animation: spRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + var(--idx-i, 0) * 0.045s) both;
+}
+
+.sp-slide-work.is-active .sp-work-side-label {
+  animation: spRiseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.sp-slide-work.is-active .sp-mosaic-lines {
+  animation: spMosaicDraw 1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.sp-slide-work.is-active .sp-mosaic-pen-nib {
+  animation:
+    spPopIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both,
+    spFloatGentle 5.5s ease-in-out 1.1s infinite;
+}
+
+.sp-slide-work.is-active .sp-mosaic-accent {
+  animation: spPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.sp-slide-work.is-active .sp-mosaic-tile-card {
+  animation: spMosaicTileIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.12s + var(--tile-i, 0) * 0.055s) both;
+}
+
+@keyframes spMosaicTileIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spMosaicDraw {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
 }
 
 /* Base individual project image */

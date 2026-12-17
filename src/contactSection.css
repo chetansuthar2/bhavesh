@@ -24,6 +24,54 @@
   display: block;
 }
 
+.sp-slide-contact.is-active .sp-ct-backdrop-img {
+  animation: spBackdropSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes spBackdropSettle {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.sp-slide-contact.is-active .sp-ct-kicker {
+  animation: spRiseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.sp-slide-contact.is-active .sp-ct-title {
+  animation: spRiseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.sp-slide-contact.is-active .sp-ct-bio {
+  animation: spRiseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.sp-slide-contact.is-active .sp-ct-highlights {
+  animation: spRiseIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.sp-slide-contact.is-active .sp-ct-email-pill {
+  animation: spRiseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+
+.sp-slide-contact.is-active .sp-ct-card {
+  animation: spContactCardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+@keyframes spContactCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 34px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .sp-ct-backdrop-veil {
   position: absolute;
   inset: 0;
@@ -105,6 +153,21 @@
   width: calc(100% + 8px);
   height: 16px;
   pointer-events: none;
+}
+
+.sp-ct-brush path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+}
+
+.sp-slide-contact.is-active .sp-ct-brush path {
+  animation: spBrushDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
+}
+
+@keyframes spBrushDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .sp-ct-bio {

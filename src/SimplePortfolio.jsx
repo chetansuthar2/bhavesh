@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronLeft,
@@ -74,6 +75,7 @@ const SOFTWARES = [
 export default function SimplePortfolio({ onSwitchToAnimated }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const lockRef = useRef(false);
+  const viewportRef = useRef(null);
   const touchStartRef = useRef({ x: 0, y: 0 });
 
   const goToSlide = useCallback((idx) => {
@@ -87,7 +89,17 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
     setActiveSlide((prev) => Math.max(0, Math.min(SLIDES.length - 1, prev + delta)));
     setTimeout(() => {
       lockRef.current = false;
-    }, 650);
+    }, 680);
+  }, []);
+
+  // Subtle GPU-only ambient cursor light (--mx, --my) without re-renders
+  const handlePointerMove = useCallback((e) => {
+    if (!viewportRef.current) return;
+    const rect = viewportRef.current.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * 100;
+    const my = ((e.clientY - rect.top) / rect.height) * 100;
+    viewportRef.current.style.setProperty('--mx', `${mx.toFixed(2)}%`);
+    viewportRef.current.style.setProperty('--my', `${my.toFixed(2)}%`);
   }, []);
 
   // Mouse wheel / trackpad: vertical or horizontal scroll moves slides Right <-> Left
@@ -135,13 +147,20 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
     }
   };
 
+  const getSlideStateClass = (idx) => {
+    if (idx === activeSlide) return 'is-active';
+    return idx < activeSlide ? 'is-before' : 'is-after';
+  };
+
   return (
     <div
+      ref={viewportRef}
       className="sp-viewport"
+      onPointerMove={handlePointerMove}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Header with "See Animated Portfolio" button on upper side */}
+      {/* Top Header with animated nav pill + progress line */}
       <header className="sp-header">
         <button className="sp-brand" onClick={() => goToSlide(0)}>
           BHAVESH VAGH <span className="sp-brand-year">&apos;26</span>
@@ -156,6 +175,13 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
             >
               <span>{s.num}</span>
               {s.label}
+              {activeSlide === idx && (
+                <motion.span
+                  layoutId="spNavUnderline"
+                  className="sp-nav-underline"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
             </button>
           ))}
         </nav>
@@ -166,15 +192,23 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
             See Animated Portfolio
           </button>
         </div>
+
+        <motion.div
+          className="sp-header-progress"
+          initial={false}
+          animate={{ scaleX: (activeSlide + 1) / SLIDES.length }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        />
       </header>
 
-      {/* Horizontal 5-Slide Track */}
-      <div
-        className="sp-track"
-        style={{ transform: `translateX(-${activeSlide * 100}vw)` }}
-      >
+      {/* Layered Depth Stage (replaces flat horizontal sidecard slider) */}
+      <div className="sp-deck">
         {/* SLIDE 01: HERO BANNER */}
-        <section className="sp-slide sp-slide-hero" aria-label="Home">
+        <section
+          className={`sp-slide sp-slide-hero ${getSlideStateClass(0)}`}
+          aria-label="Home"
+          aria-hidden={activeSlide !== 0}
+        >
           <div className="sp-hero-layout">
             <div className="sp-hero-banner-wrap">
               <img
@@ -200,10 +234,16 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         </section>
 
         {/* SLIDE 02: ABOUT (Left ID Card background.png + Right Resume Card Design) */}
-        <section className="sp-slide sp-slide-about" aria-label="About">
+        <section
+          className={`sp-slide sp-slide-about ${getSlideStateClass(1)}`}
+          aria-label="About"
+          aria-hidden={activeSlide !== 1}
+        >
           {/* Seamless Left Hanging ID Card from background.png */}
           <div className="sp-about-left-bg" aria-hidden="true">
-            <img src={aboutBgImg} alt="" className="sp-about-left-img" />
+            <div className="sp-about-lanyard-sway">
+              <img src={aboutBgImg} alt="" className="sp-about-left-img" />
+            </div>
           </div>
 
           {/* Decorative Organic Corner Waves (Right Side) */}
@@ -250,7 +290,7 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                 {/* MAIN WHITE CARD */}
                 <div className="sp-resume-card">
                   {/* Column 1: EXPERIENCE */}
-                  <div className="sp-resume-col">
+                  <div className="sp-resume-col sp-rc-col-1">
                     <div className="sp-skew-badge">
                       <span className="sp-skew-badge-inner">
                         <User size={13} strokeWidth={2.2} />
@@ -259,8 +299,12 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                     </div>
 
                     <div className="sp-timeline">
-                      {EXPERIENCE_LIST.map((item) => (
-                        <div className="sp-tl-item" key={item.role}>
+                      {EXPERIENCE_LIST.map((item, idx) => (
+                        <div
+                          className="sp-tl-item"
+                          key={item.role}
+                          style={{ '--stagger-i': idx }}
+                        >
                           <span className="sp-tl-dot" aria-hidden="true" />
                           <div className="sp-tl-title">{item.role}</div>
                           <div className="sp-tl-org">{item.org}</div>
@@ -271,7 +315,7 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                   </div>
 
                   {/* Column 2: EDUCATION */}
-                  <div className="sp-resume-col">
+                  <div className="sp-resume-col sp-rc-col-2">
                     <div className="sp-skew-badge">
                       <span className="sp-skew-badge-inner">
                         <GraduationCap size={14} strokeWidth={2.2} />
@@ -280,8 +324,12 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                     </div>
 
                     <div className="sp-timeline">
-                      {EDUCATION_LIST.map((item) => (
-                        <div className="sp-tl-item" key={item.title}>
+                      {EDUCATION_LIST.map((item, idx) => (
+                        <div
+                          className="sp-tl-item"
+                          key={item.title}
+                          style={{ '--stagger-i': idx }}
+                        >
                           <span className="sp-tl-dot" aria-hidden="true" />
                           <div className="sp-tl-title">{item.title}</div>
                           <div className="sp-tl-org">{item.org}</div>
@@ -292,7 +340,7 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                   </div>
 
                   {/* Column 3: CONTACT & SOFTWARES */}
-                  <div className="sp-resume-col sp-resume-col-last">
+                  <div className="sp-resume-col sp-resume-col-last sp-rc-col-3">
                     <div>
                       <div className="sp-skew-badge">
                         <span className="sp-skew-badge-inner">
@@ -346,9 +394,14 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                       </div>
 
                       <div className="sp-sw-row">
-                        {SOFTWARES.map((sw) =>
+                        {SOFTWARES.map((sw, idx) =>
                           sw.type === 'figma' ? (
-                            <span className="sp-sw-icon sp-sw-plain" key={sw.id} title={sw.label}>
+                            <span
+                              className="sp-sw-icon sp-sw-plain"
+                              key={sw.id}
+                              title={sw.label}
+                              style={{ '--sw-i': idx }}
+                            >
                               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                                 <path fill="#F24E1E" d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6z" />
                                 <path fill="#FF7262" d="M12 3h3.5a3 3 0 1 1 0 6H12V3z" />
@@ -363,6 +416,7 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
                               key={sw.id}
                               title={sw.label}
                               style={{
+                                '--sw-i': idx,
                                 backgroundColor: sw.bg,
                                 color: sw.fg,
                                 border: `1.5px solid ${sw.border}`,
@@ -382,19 +436,27 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         </section>
 
         {/* SLIDE 03: SELECTED PROJECTS (Asymmetric Mosaic Gallery) */}
-        <SelectedProjectsSection />
+        <SelectedProjectsSection stateClass={getSlideStateClass(2)} isActive={activeSlide === 2} />
 
         {/* SLIDE 04: SKILLS & EXPERTISE */}
-        <SkillsSection />
+        <SkillsSection stateClass={getSlideStateClass(3)} isActive={activeSlide === 3} />
 
         {/* SLIDE 05: CONTACT */}
-        <ContactSection onSwitchToAnimated={onSwitchToAnimated} />
+        <ContactSection
+          stateClass={getSlideStateClass(4)}
+          isActive={activeSlide === 4}
+          onSwitchToAnimated={onSwitchToAnimated}
+        />
       </div>
 
       {/* Bottom Horizontal Dock */}
       <footer className="sp-bottom-dock">
         <div className="sp-scroll-hint">
-          <span>Scroll to slide →</span>
+          <span className="sp-dock-count">
+            {SLIDES[activeSlide].num} / 0{SLIDES.length}
+          </span>
+          <span className="sp-dock-sep">·</span>
+          <span>{SLIDES[activeSlide].label} · Scroll to explore</span>
         </div>
 
         <div className="sp-dots" role="tablist" aria-label="Slide progress">

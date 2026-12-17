@@ -10,9 +10,13 @@ import {
 import contactStudioBg from './assets/iamges/contact-studio-bg.jpg';
 import './contactSection.css';
 
-export default function ContactSection({ onSwitchToAnimated }) {
+export default function ContactSection({ stateClass = '', isActive = true, onSwitchToAnimated }) {
   return (
-    <section className="sp-slide sp-slide-contact" aria-label="Contact">
+    <section
+      className={`sp-slide sp-slide-contact ${stateClass}`}
+      aria-label="Contact"
+      aria-hidden={!isActive}
+    >
       {/* Studio Backdrop (Sweeping Navy & Gold Waves + Studio Desk Props) */}
       <div className="sp-ct-backdrop" aria-hidden="true">
         <img src={contactStudioBg} alt="" className="sp-ct-backdrop-img" />

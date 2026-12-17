@@ -36,6 +36,25 @@
   text-align: center;
 }
 
+.sp-slide-skills.is-active .sp-skills-header {
+  animation: spRiseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.sp-slide-skills.is-active .sp-sk-card {
+  animation: spSkillCardIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + var(--sk-i, 0) * 0.08s) both;
+}
+
+@keyframes spSkillCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 32px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .sp-skills-kicker {
   display: inline-flex;
   align-items: center;
@@ -387,6 +406,36 @@
   bottom: 0;
   width: 1.5px;
   background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.65);
+}
+
+.sp-slide-skills.is-active .sp-sk-playhead {
+  animation: spPlayheadScrub 4.2s ease-in-out 0.7s infinite alternate;
+}
+
+@keyframes spPlayheadScrub {
+  from {
+    left: 16%;
+  }
+  to {
+    left: 82%;
+  }
+}
+
+.sp-slide-skills.is-active .sp-sk-badge-ig {
+  animation: spFloatGentle 3.6s ease-in-out 0.4s infinite;
+}
+
+.sp-slide-skills.is-active .sp-sk-badge-heart {
+  animation: spFloatGentle 3.2s ease-in-out 0.9s infinite;
+}
+
+.sp-slide-skills.is-active .sp-sk-badge-fb {
+  animation: spFloatGentle 3.9s ease-in-out 1.3s infinite;
+}
+
+.sp-slide-skills.is-active .sp-sk-badge-in {
+  animation: spFloatGentle 3.4s ease-in-out 0.7s infinite;
 }
 
 .sp-sk-monitor-chin {
