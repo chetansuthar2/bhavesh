@@ -40,14 +40,14 @@
   animation: spRiseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
-.sp-slide-skills.is-active .sp-sk-card {
-  animation: spSkillCardIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + var(--sk-i, 0) * 0.08s) both;
+.sp-slide-skills.is-active .sp-sk-card-anim {
+  animation: spSkillCardIn 0.88s cubic-bezier(0.22, 1, 0.36, 1) var(--sk-delay, 0.18s) both;
 }
 
 @keyframes spSkillCardIn {
   from {
     opacity: 0;
-    transform: translate3d(-16px, 32px, 0) scale(0.94);
+    transform: translate3d(var(--sk-x, 0px), var(--sk-y, 40px), 0) scale(0.9);
   }
   to {
     opacity: 1;
@@ -124,7 +124,13 @@
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sp-sk-card::before {
+.sp-sk-card-anim {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sp-sk-card-anim::before {
   content: '';
   position: absolute;
   inset: 8px -8px -8px 8px;
@@ -140,7 +146,7 @@
   transform: translateY(-6px);
 }
 
-.sp-sk-card:hover::before {
+.sp-sk-card:hover .sp-sk-card-anim::before {
   transform: skewX(-14deg) translate(3px, 4px);
   opacity: 0.9;
 }

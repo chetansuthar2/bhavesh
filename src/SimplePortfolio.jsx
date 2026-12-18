@@ -160,36 +160,45 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Header with animated nav pill + progress line */}
+      {/* Top Header with Floating Pill Nav + Gold Scroll Progress */}
       <header className="sp-header">
         <button className="sp-brand" onClick={() => goToSlide(0)}>
-          BHAVESH VAGH <span className="sp-brand-year">&apos;26</span>
+          <span className="sp-brand-mark" aria-hidden="true">B</span>
+          <span className="sp-brand-text">
+            BHAVESH VAGH <span className="sp-brand-year">&apos;26</span>
+          </span>
         </button>
 
         <nav className="sp-nav" aria-label="Primary sections">
-          {SLIDES.map((s, idx) => (
-            <button
-              key={s.id}
-              className={`sp-nav-item ${activeSlide === idx ? 'active' : ''}`}
-              onClick={() => goToSlide(idx)}
-            >
-              <span>{s.num}</span>
-              {s.label}
-              {activeSlide === idx && (
-                <motion.span
-                  layoutId="spNavUnderline"
-                  className="sp-nav-underline"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                />
-              )}
-            </button>
-          ))}
+          {SLIDES.map((s, idx) => {
+            const isItemActive = activeSlide === idx;
+            return (
+              <button
+                key={s.id}
+                className={`sp-nav-item ${isItemActive ? 'active' : ''}`}
+                onClick={() => goToSlide(idx)}
+              >
+                {isItemActive && (
+                  <motion.span
+                    layoutId="spNavPill"
+                    className="sp-nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="sp-nav-num">{s.num}</span>
+                <span className="sp-nav-label">{s.label}</span>
+              </button>
+            );
+          })}
         </nav>
 
         <div className="sp-header-actions">
           <button className="sp-animated-btn" onClick={onSwitchToAnimated}>
             <span className="sp-animated-dot" />
-            See Animated Portfolio
+            <span>See Animated Portfolio</span>
+            <span className="sp-animated-arrow" aria-hidden="true">
+              <ArrowRight size={13} strokeWidth={2.4} />
+            </span>
           </button>
         </div>
 
@@ -449,14 +458,14 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
         />
       </div>
 
-      {/* Bottom Horizontal Dock */}
+      {/* Bottom Floating Studio Control Dock */}
       <footer className="sp-bottom-dock">
         <div className="sp-scroll-hint">
-          <span className="sp-dock-count">
-            {SLIDES[activeSlide].num} / 0{SLIDES.length}
-          </span>
-          <span className="sp-dock-sep">·</span>
-          <span>{SLIDES[activeSlide].label} · Scroll to explore</span>
+          <span className="sp-dock-badge">{SLIDES[activeSlide].num}</span>
+          <span className="sp-dock-total">/ 0{SLIDES.length}</span>
+          <span className="sp-dock-sep" aria-hidden="true" />
+          <span className="sp-dock-section">{SLIDES[activeSlide].label}</span>
+          <span className="sp-dock-cue">· Scroll</span>
         </div>
 
         <div className="sp-dots" role="tablist" aria-label="Slide progress">
@@ -477,15 +486,16 @@ export default function SimplePortfolio({ onSwitchToAnimated }) {
             disabled={activeSlide === 0}
             aria-label="Previous slide"
           >
-            <ChevronLeft size={18} />
+            <ChevronLeft size={16} strokeWidth={2.2} />
           </button>
+          <span className="sp-arrows-divider" aria-hidden="true" />
           <button
             className="sp-arrow-btn"
             onClick={() => goToSlide(activeSlide + 1)}
             disabled={activeSlide === SLIDES.length - 1}
             aria-label="Next slide"
           >
-            <ChevronRight size={18} />
+            <ChevronRight size={16} strokeWidth={2.2} />
           </button>
         </div>
       </footer>

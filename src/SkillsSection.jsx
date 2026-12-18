@@ -24,6 +24,9 @@ const CAPABILITIES = [
     type: 'photo',
     image: projBrandstyleImg,
     featuredGoldEdge: true,
+    fromX: '-120px',
+    fromY: '0px',
+    delay: '0.16s',
   },
   {
     id: 'brochure',
@@ -31,12 +34,18 @@ const CAPABILITIES = [
     icon: BookOpen,
     type: 'photo',
     image: projBrochureImg,
+    fromX: '0px',
+    fromY: '-105px',
+    delay: '0.24s',
   },
   {
     id: 'video',
     title: 'Video Editing',
     icon: PlayCircle,
     type: 'video-studio',
+    fromX: '120px',
+    fromY: '0px',
+    delay: '0.32s',
   },
   {
     id: 'uiux',
@@ -44,6 +53,9 @@ const CAPABILITIES = [
     icon: Layers,
     type: 'photo',
     image: projInteriorImg,
+    fromX: '-120px',
+    fromY: '28px',
+    delay: '0.36s',
   },
   {
     id: 'packaging',
@@ -51,12 +63,18 @@ const CAPABILITIES = [
     icon: Package,
     type: 'photo',
     image: projMasoorImg,
+    fromX: '0px',
+    fromY: '110px',
+    delay: '0.44s',
   },
   {
     id: 'social',
     title: 'Social Creatives',
     icon: Share2,
     type: 'social-studio',
+    fromX: '120px',
+    fromY: '28px',
+    delay: '0.52s',
   },
 ];
 
@@ -235,27 +253,33 @@ export default function SkillsSection({ stateClass = '', isActive = true }) {
 
         {/* 6 Slanted Parallelogram Skill Cards (3x2 Grid) */}
         <div className="sp-skills-mosaic-grid">
-          {CAPABILITIES.map((item, idx) => {
+          {CAPABILITIES.map((item) => {
             const Icon = item.icon;
             return (
               <article
                 className={`sp-sk-card ${item.featuredGoldEdge ? 'has-gold-edge' : ''}`}
                 key={item.id}
-                style={{ '--sk-i': idx }}
+                style={{
+                  '--sk-x': item.fromX,
+                  '--sk-y': item.fromY,
+                  '--sk-delay': item.delay,
+                }}
               >
-                <div className="sp-sk-frame">
-                  <div className="sp-sk-media-unskew">
-                    <SkillCardVisual item={item} />
+                <div className="sp-sk-card-anim">
+                  <div className="sp-sk-frame">
+                    <div className="sp-sk-media-unskew">
+                      <SkillCardVisual item={item} />
+                    </div>
                   </div>
-                </div>
 
-                {/* Floating Slanted White Label Badge */}
-                <div className="sp-sk-pill">
-                  <div className="sp-sk-pill-inner">
-                    <span className="sp-sk-pill-icon">
-                      <Icon size={18} strokeWidth={1.9} />
-                    </span>
-                    <span className="sp-sk-pill-title">{item.title}</span>
+                  {/* Floating Slanted White Label Badge */}
+                  <div className="sp-sk-pill">
+                    <div className="sp-sk-pill-inner">
+                      <span className="sp-sk-pill-icon">
+                        <Icon size={18} strokeWidth={1.9} />
+                      </span>
+                      <span className="sp-sk-pill-title">{item.title}</span>
+                    </div>
                   </div>
                 </div>
               </article>

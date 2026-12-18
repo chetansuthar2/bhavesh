@@ -88,7 +88,7 @@
   white-space: nowrap;
 }
 
-/* Interactive Synced Project Index List */
+/* Static Project Index List */
 .sp-work-index {
   display: flex;
   flex-direction: column;
@@ -105,18 +105,8 @@
   gap: 10px;
   padding: 5px 8px;
   border-radius: 7px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
   text-align: left;
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.sp-work-idx-item:hover,
-.sp-work-idx-item.is-active {
-  background: rgba(255, 252, 248, 0.85);
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(24, 40, 56, 0.05);
+  cursor: default;
 }
 
 .sp-work-idx-num {
@@ -136,13 +126,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.25s ease;
-}
-
-.sp-work-idx-item.is-active .sp-work-idx-name,
-.sp-work-idx-item:hover .sp-work-idx-name {
-  color: #142334;
-  font-weight: 700;
 }
 
 /* Bottom-Left Discipline Block */
@@ -302,8 +285,8 @@
   z-index: 2;
   opacity: 1;
   transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
 }
 
 .sp-mosaic-tile-card {
@@ -321,7 +304,10 @@
 /* Keep invisible tile hit-regions active under the unified layer so moving across tiles switches smoothly */
 .sp-mosaic-board.is-expanded .sp-mosaic-tile {
   opacity: 0;
-  transform: scale(0.985);
+  transform: scale(0.97);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .sp-mosaic-tile.is-hovered {
@@ -390,7 +376,7 @@
   display: block;
 }
 
-/* Unified gap-free, uncut continuous showcase layer */
+/* Unified gap-free, uncut continuous showcase layer (macOS Genie controlled by Framer Motion) */
 .sp-mosaic-unified {
   position: absolute;
   inset: 0;
@@ -400,16 +386,7 @@
   justify-content: center;
   pointer-events: none;
   container-type: size;
-  opacity: 0;
-  transform: scale(0.96);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sp-mosaic-board.is-expanded .sp-mosaic-unified {
-  opacity: 1;
-  transform: scale(1);
+  perspective: 1200px;
 }
 
 .sp-mosaic-unified-frame {
@@ -421,12 +398,13 @@
   overflow: hidden;
   background: #ffffff;
   border: 4px solid #ffffff;
+  will-change: transform, opacity, filter;
   box-shadow:
-    0 24px 56px rgba(24, 40, 56, 0.18),
-    0 6px 16px rgba(24, 40, 56, 0.08);
+    0 28px 64px rgba(16, 32, 51, 0.22),
+    0 8px 20px rgba(16, 32, 51, 0.09);
   transition:
-    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sp-mosaic-unified-img {

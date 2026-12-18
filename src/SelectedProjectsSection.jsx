@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import projBrandstyleImg from './assets/iamges/proj-brandstyle.jpg';
 import projInteriorImg from './assets/iamges/proj-interior.jpg';
 import projMasoorImg from './assets/iamges/proj-masoor.jpg';
@@ -89,7 +90,9 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
   const [displayProject, setDisplayProject] = useState(MOSAIC_PROJECTS[0]);
   const [prevProject, setPrevProject] = useState(null);
   const [transitionKey, setTransitionKey] = useState(0);
+  const [genieOrigin, setGenieOrigin] = useState({ dx: 0, dy: 0, sx: 0.26, sy: 0.3 });
   const leaveTimerRef = useRef(null);
+  const boardRef = useRef(null);
 
   useEffect(() => {
     if (!isActive) {
@@ -103,12 +106,40 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
     };
   }, []);
 
+  const computeOrigin = useCallback((project) => {
+    const boardEl = boardRef.current;
+    if (!boardEl || boardEl.offsetWidth === 0 || boardEl.offsetHeight === 0) {
+      return { dx: 0, dy: 0, sx: 0.26, sy: 0.3 };
+    }
+    const boardW = boardEl.offsetWidth;
+    const boardH = boardEl.offsetHeight;
+    const cw = Math.max(1, boardW - 8);
+    const ch = Math.max(1, boardH - 8);
+    const ar = project.aspectW / project.aspectH;
+    const frameW = Math.min(cw, ch * ar) + 8;
+    const frameH = Math.min(ch, cw / ar) + 8;
+
+    const { x, y, w, h } = project.layout;
+    const tileW = (w / 100) * boardW;
+    const tileH = (h / 100) * boardH;
+    const tileCenterX = ((x + w / 2) / 100) * boardW;
+    const tileCenterY = ((y + h / 2) / 100) * boardH;
+
+    return {
+      dx: Math.round(tileCenterX - boardW / 2),
+      dy: Math.round(tileCenterY - boardH / 2),
+      sx: Number((tileW / frameW).toFixed(3)),
+      sy: Number((tileH / frameH).toFixed(3)),
+    };
+  }, []);
+
   const activateProject = useCallback(
     (project) => {
       if (leaveTimerRef.current) {
         clearTimeout(leaveTimerRef.current);
         leaveTimerRef.current = null;
       }
+      setGenieOrigin(computeOrigin(project));
       setHoveredId(project.id);
       if (displayProject.id !== project.id) {
         setPrevProject(displayProject);
@@ -116,7 +147,7 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
         setTransitionKey((k) => k + 1);
       }
     },
-    [displayProject]
+    [displayProject, computeOrigin]
   );
 
   const handleBoardLeave = useCallback(() => {
@@ -147,6 +178,42 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
 
   const isExpanded = hoveredId !== null;
 
+  const genieVariants = {
+    initial: ({ dx, dy, sx, sy }) => ({
+      opacity: 0.85,
+      x: dx,
+      y: dy,
+      scaleX: sx,
+      scaleY: sy,
+      borderRadius: 34,
+    }),
+    animate: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      borderRadius: 16,
+      transition: {
+        duration: 0.82,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+    exit: ({ dx, dy, sx, sy }) => ({
+      opacity: [1, 1, 0.92, 0],
+      x: [0, Math.round(dx * 0.45), Math.round(dx * 0.9), dx],
+      y: [0, Math.round(dy * 0.45), Math.round(dy * 0.9), dy],
+      scaleX: [1, 1 - (1 - sx) * 0.55, sx * 1.03, sx],
+      scaleY: [1, 1 - (1 - sy) * 0.55, sy * 1.03, sy],
+      borderRadius: [16, 24, 32, 34],
+      transition: {
+        duration: 0.78,
+        times: [0, 0.42, 0.84, 1],
+        ease: [0.32, 0, 0.67, 1],
+      },
+    }),
+  };
+
   return (
     <section
       className={`sp-slide sp-slide-work ${stateClass}`}
@@ -167,30 +234,19 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
             <p className="sp-work-sub">A CURATED COLLECTION OF OUR WORK</p>
           </header>
 
-          {/* Interactive Synced Project Index */}
-          <nav
-            className="sp-work-index"
-            aria-label="Project categories"
-            onMouseEnter={handleBoardEnter}
-            onMouseLeave={handleBoardLeave}
-          >
-            {MOSAIC_PROJECTS.map((project, idx) => {
-              const isItemActive = hoveredId === project.id;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  className={`sp-work-idx-item ${isItemActive ? 'is-active' : ''}`}
-                  style={{ '--idx-i': idx }}
-                  onMouseEnter={() => activateProject(project)}
-                  onClick={() => handleTileClick(project)}
-                >
-                  <span className="sp-work-idx-num">0{idx + 1}</span>
-                  <span className="sp-work-idx-name">{project.title}</span>
-                </button>
-              );
-            })}
-          </nav>
+          {/* Static Project Index List */}
+          <div className="sp-work-index" aria-label="Project categories">
+            {MOSAIC_PROJECTS.map((project, idx) => (
+              <div
+                key={project.id}
+                className="sp-work-idx-item"
+                style={{ '--idx-i': idx }}
+              >
+                <span className="sp-work-idx-num">0{idx + 1}</span>
+                <span className="sp-work-idx-name">{project.title}</span>
+              </div>
+            ))}
+          </div>
 
           {/* Bottom-Left Stacked Label */}
           <div className="sp-work-side-label">
@@ -205,6 +261,7 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
 
         {/* Asymmetric Mosaic Gallery */}
         <div
+          ref={boardRef}
           className={`sp-mosaic-board ${isExpanded ? 'is-expanded' : ''}`}
           onMouseEnter={handleBoardEnter}
           onMouseLeave={handleBoardLeave}
@@ -338,29 +395,40 @@ export default function SelectedProjectsSection({ stateClass = '', isActive = tr
             );
           })}
 
-          {/* Seamless, Gap-Free, Uncut Full-Frame Showcase on Hover */}
+          {/* Seamless, Gap-Free, Uncut Window Opening From Exact Tile Position */}
           <div className="sp-mosaic-unified" aria-hidden={!isExpanded}>
-            <div
-              className="sp-mosaic-unified-frame"
-              style={{
-                '--proj-ar-w': displayProject.aspectW,
-                '--proj-ar-h': displayProject.aspectH,
-              }}
-            >
-              {prevProject && (
-                <img
-                  src={prevProject.image}
-                  alt=""
-                  className="sp-mosaic-unified-img sp-mosaic-unified-prev"
-                />
+            <AnimatePresence custom={genieOrigin}>
+              {isExpanded && (
+                <motion.div
+                  key="sp-genie-window"
+                  className="sp-mosaic-unified-frame"
+                  custom={genieOrigin}
+                  variants={genieVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  style={{
+                    '--proj-ar-w': displayProject.aspectW,
+                    '--proj-ar-h': displayProject.aspectH,
+                    transformOrigin: '50% 50%',
+                  }}
+                >
+                  {prevProject && (
+                    <img
+                      src={prevProject.image}
+                      alt=""
+                      className="sp-mosaic-unified-img sp-mosaic-unified-prev"
+                    />
+                  )}
+                  <img
+                    key={`${displayProject.id}-${transitionKey}`}
+                    src={displayProject.image}
+                    alt={displayProject.title}
+                    className="sp-mosaic-unified-img sp-mosaic-unified-curr"
+                  />
+                </motion.div>
               )}
-              <img
-                key={`${displayProject.id}-${transitionKey}`}
-                src={displayProject.image}
-                alt={displayProject.title}
-                className="sp-mosaic-unified-img sp-mosaic-unified-curr"
-              />
-            </div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
